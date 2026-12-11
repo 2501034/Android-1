@@ -105,4 +105,12 @@ public class MediaPlayerManager {
             player = null;
         }
     }
+
+    public int getAudioSessionID() {
+        int result = 0;
+        if (player != null) {
+            result = player.getCurrentPosition();
+        }
+        return result;
+    }
 }

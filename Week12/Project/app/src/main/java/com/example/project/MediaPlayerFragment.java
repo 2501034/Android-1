@@ -18,12 +18,14 @@ import android.widget.CompoundButton;
 import android.widget.MediaController;
 import android.widget.SeekBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Lifecycle;
 
 import java.io.IOException;
 
@@ -42,7 +44,6 @@ public class MediaPlayerFragment extends Fragment {
     private MediaPlayerManager manager;
     private String[] NAME = {"코난", "Lemon Tree", "풍문으로 들었소", "헤어졌다 만났다"};
     private int type = 1;
-
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable updater = new Runnable() {
 
@@ -58,6 +59,7 @@ public class MediaPlayerFragment extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        manager = new MediaPlayerManager();
         View view = inflater.inflate(R.layout.fragment_mediaplayer, container, false);
         return view;
     }
@@ -96,7 +98,7 @@ public class MediaPlayerFragment extends Fragment {
                 }
             });
         } catch (IOException e) {
-            e.printStackTrace();
+            Toast.makeText(requireContext(), e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -120,9 +122,10 @@ public class MediaPlayerFragment extends Fragment {
                     type = 4;
                 }
                 menuItem.setChecked(true);
+                loadSource(type);
                 return true;
             }
-        });
+        }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
     }
 
     private void setSeekBar() {
@@ -204,57 +207,59 @@ public class MediaPlayerFragment extends Fragment {
         MediaController.MediaPlayerControl control = new MediaController.MediaPlayerControl() {
             @Override
             public boolean canPause() {
-                return false;
+                return true;
             }
 
             @Override
             public boolean canSeekBackward() {
-                return false;
+                return true;
             }
 
             @Override
             public boolean canSeekForward() {
-                return false;
+                return true;
             }
 
             @Override
             public int getAudioSessionId() {
-                return 0;
+                return manager.getAudioSessionID();
             }
 
             @Override
             public int getBufferPercentage() {
-                return 0;
+                return 100;
             }
 
             @Override
             public int getCurrentPosition() {
-                return 0;
+                return manager.getCurrentPosition();
             }
 
             @Override
             public int getDuration() {
-                return 0;
+                return manager.getDuration();
             }
 
             @Override
             public boolean isPlaying() {
-                return false;
+                return manager.isPlaying();
             }
 
             @Override
             public void pause() {
-
+                manager.pause();
+                updateUI();
             }
 
             @Override
             public void seekTo(int pos) {
-
+                manager.seekTo(pos);
             }
 
             @Override
             public void start() {
-
+                manager.play();
+                updateUI();
             }
         };
         controller = new MediaController(requireContext());

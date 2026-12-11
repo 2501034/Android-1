@@ -1,5 +1,7 @@
 package com.example.project;
 
+import android.content.Intent;
+
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
@@ -20,13 +22,13 @@ public class SoundPagerAdapter extends FragmentStateAdapter {
                 fragment = new SoundPoolFragment();
                 break;
             case 1 :
-                fragment = new SoundPoolFragment();
+                fragment = new MediaPlayerFragment();
                 break;
             case 2 :
-                fragment = new SoundPoolFragment();
+                fragment = new IntentFragment();
                 break;
             case 3 :
-                fragment = new SoundPoolFragment();
+                fragment = new AudioTrackFragment();
                 break;
             case 4 :
                 fragment = new SoundPoolFragment();
